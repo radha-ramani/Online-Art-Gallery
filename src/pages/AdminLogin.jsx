@@ -45,6 +45,7 @@ function AdminLogin() {
               placeholder="Enter admin email"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
+              required
             />
           </div>
 
@@ -56,6 +57,7 @@ function AdminLogin() {
               placeholder="Enter admin password"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
+              required
             />
           </div>
 

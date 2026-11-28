@@ -4,6 +4,7 @@ import sunset from "../assets/sun.jpeg";
 import blue from "../assets/blue.jpeg";
 import mountain from "../assets/mountain.jpeg";
 import modern from "../assets/modern.jpeg";
+
 function Gallery() {
   const [search, setSearch] = useState("");
 
@@ -13,28 +14,28 @@ function Gallery() {
       title: "Sunset Dreams",
       artist: "Ananya Rao",
       price: 4500,
-      src : sunset
+      src: sunset,
     },
     {
       id: 2,
       title: "Blue Abstract",
       artist: "Arjun Kumar",
       price: 6200,
-      src :blue
+      src: blue,
     },
     {
       id: 3,
       title: "Mountain View",
       artist: "Priya Sharma",
       price: 5500,
-      src :mountain
+      src: mountain,
     },
     {
       id: 4,
       title: "Modern Colors",
       artist: "Rahul Verma",
       price: 7000,
-      src :modern
+      src: modern,
     },
   ];
 
@@ -64,11 +65,13 @@ function Gallery() {
       <div className="artwork-grid">
         {filteredArtworks.map((art) => (
           <div className="artwork-card" key={art.id}>
-            <img
-              className="artwork-image"
-                  src={art.src}
-                     alt={art.title}
-                       />
+            <div className="artwork-image">
+              {art.src ? (
+                <img src={art.src} alt={art.title} />
+              ) : (
+                <span>🎨</span>
+              )}
+            </div>
 
             <h2>{art.title}</h2>
 
@@ -86,7 +89,6 @@ function Gallery() {
           </div>
         ))}
       </div>
-      
     </div>
   );
 }

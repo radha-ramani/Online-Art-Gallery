@@ -1,4 +1,4 @@
-const artists = [
+const defaultArtists = [
   {
     name: "Rahul Kumar",
     style: "Abstract Art",
@@ -34,12 +34,31 @@ const artists = [
 ];
 
 function Artists() {
+  const artworks = JSON.parse(localStorage.getItem("artworks") || "[]");
+
+  const adminArtists = artworks
+    .filter((art) => art.artist)
+    .map((art) => ({
+      name: art.artist,
+      style: "Artist",
+      description: `${art.artist} has contributed artwork to our gallery.`,
+      image: art.src || "",
+    }));
+
+  const artists = [
+    ...defaultArtists,
+    ...adminArtists.filter(
+      (adminArtist) =>
+        !defaultArtists.some(
+          (artist) =>
+            artist.name.toLowerCase() === adminArtist.name.toLowerCase()
+        )
+    ),
+  ];
+
   return (
     <main className="artists-page">
-
-      {/* PAGE HEADER */}
       <section className="artists-header">
-
         <p>OUR ARTISTS</p>
 
         <h1>Meet the Artists</h1>
@@ -48,43 +67,35 @@ function Artists() {
           Discover the talented artists behind the beautiful artworks
           in our collection.
         </span>
-
       </section>
 
-      {/* ARTIST CARDS */}
       <section className="artists-grid">
-
-        {artists.map((artist) => (
-
-          <div className="artist-card" key={artist.name}>
-
-            <img
-              src={artist.image}
-              alt={artist.name}
-            />
+        {artists.map((artist, index) => (
+          <div className="artist-card" key={artist.name + index}>
+            {artist.image ? (
+              <img src={artist.image} alt={artist.name} />
+            ) : (
+              <div className="artist-placeholder">🎨</div>
+            )}
 
             <div className="artist-info">
-
               <p>{artist.style}</p>
 
               <h2>{artist.name}</h2>
 
-              <span>
-                {artist.description}
-              </span>
+              <span>{artist.description}</span>
 
-              <button>
+              <button
+                onClick={() =>
+                  alert("Explore artworks by " + artist.name)
+                }
+              >
                 View Artwork
               </button>
-
             </div>
-
           </div>
-
         ))}
-
       </section>
-
     </main>
   );
 }

@@ -1,69 +1,123 @@
+
 import { useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, Navigate } from "react-router-dom";
 
 function AdminDashboard() {
   const navigate = useNavigate();
 
-  const [artworks, setArtworks] = useState(() => {
-    const savedArtworks = localStorage.getItem("artworks");
+  // Check admin login
+  const isAdmin = localStorage.getItem("adminLoggedIn") === "true";
 
-    return savedArtworks ? JSON.parse(savedArtworks) : [];
+  // Load artworks from Local Storage
+  const [artworks, setArtworks] = useState(() => {
+    try {
+      return JSON.parse(localStorage.getItem("artworks") || "[]");
+    } catch {
+      return [];
+    }
   });
 
+  // Form states
   const [title, setTitle] = useState("");
   const [artist, setArtist] = useState("");
   const [price, setPrice] = useState("");
+  const [editId, setEditId] = useState(null);
 
-  const addArtwork = (e) => {
-    e.preventDefault();
-
-    if (!title  || !artist ||  !price) {
-      alert("Please fill all artwork details");
-      return;
-    }
-
-    const newArtwork = {
-      id: Date.now(),
-      title: title,
-      artist: artist,
-      price: price,
-    };
-
-    const updatedArtworks = [...artworks, newArtwork];
-
+  // Save artworks
+  const saveArtworks = (updatedArtworks) => {
     setArtworks(updatedArtworks);
 
     localStorage.setItem(
       "artworks",
       JSON.stringify(updatedArtworks)
     );
+  };
 
+  // Add or update artwork
+  const handleSubmit = (e) => {
+    e.preventDefault();
+
+    if (!title.trim() || !artist.trim() || !price || Number(price) <= 0) {
+      alert("Please enter valid artwork details.");
+      return;
+    }
+
+    if (editId !== null) {
+      const updatedArtworks = artworks.map((art) =>
+        art.id === editId
+          ? {
+              ...art,
+              title: title.trim(),
+              artist: artist.trim(),
+              price: Number(price),
+            }
+          : art
+      );
+
+      saveArtworks(updatedArtworks);
+      alert("Artwork updated successfully!");
+    } else {
+      const newArtwork = {
+        id: Date.now(),
+        title: title.trim(),
+        artist: artist.trim(),
+        price: Number(price),
+      };
+
+      saveArtworks([...artworks, newArtwork]);
+      alert("Artwork added successfully!");
+    }
+
+    clearForm();
+  };
+
+  // Clear form
+  const clearForm = () => {
     setTitle("");
     setArtist("");
     setPrice("");
-
-    alert("Artwork added successfully!");
+    setEditId(null);
   };
 
+  // Edit artwork
+  const editArtwork = (art) => {
+    setTitle(art.title);
+    setArtist(art.artist);
+    setPrice(art.price);
+    setEditId(art.id);
+
+    window.scrollTo({
+      top: 0,
+      behavior: "smooth",
+    });
+  };
+
+  // Delete artwork
   const deleteArtwork = (id) => {
+    const confirmDelete = window.confirm(
+      "Are you sure you want to delete this artwork?"
+    );
+
+    if (!confirmDelete) return;
+
     const updatedArtworks = artworks.filter(
       (art) => art.id !== id
     );
 
-    setArtworks(updatedArtworks);
-
-    localStorage.setItem(
-      "artworks",
-      JSON.stringify(updatedArtworks)
-    );
-
-    alert("Artwork deleted!");
+    saveArtworks(updatedArtworks);
+    alert("Artwork deleted successfully!");
   };
 
+  // Admin logout
   const logout = () => {
     localStorage.removeItem("adminLoggedIn");
     navigate("/admin-login");
   };
+
+  // Protect admin page
+  if (!isAdmin) {
+    return <Navigate to="/admin-login" replace />;
+  }
 
   return (
     <div className="gallery-page">
@@ -77,9 +131,11 @@ function AdminDashboard() {
 
       <hr />
 
-      <h2>Add New Artwork</h2>
+      <h2>
+        {editId !== null ? "Edit Artwork" : "Add New Artwork"}
+      </h2>
 
-      <form onSubmit={addArtwork}>
+      <form onSubmit={handleSubmit}>
         <div className="form-group">
           <label>Artwork Title</label>
 
@@ -88,6 +144,7 @@ function AdminDashboard() {
             placeholder="Enter artwork title"
             value={title}
             onChange={(e) => setTitle(e.target.value)}
+            required
           />
         </div>
 
@@ -99,6 +156,7 @@ function AdminDashboard() {
             placeholder="Enter artist name"
             value={artist}
             onChange={(e) => setArtist(e.target.value)}
+            required
           />
         </div>
 
@@ -110,12 +168,24 @@ function AdminDashboard() {
             placeholder="Enter price"
             value={price}
             onChange={(e) => setPrice(e.target.value)}
+            min="1"
+            required
           />
         </div>
 
         <button className="btn" type="submit">
-          Add Artwork
+          {editId !== null ? "Update Artwork" : "Add Artwork"}
         </button>
+
+        {editId !== null && (
+          <button
+            type="button"
+            onClick={clearForm}
+            style={{ marginTop: "10px" }}
+          >
+            Cancel Edit
+          </button>
+        )}
       </form>
 
       <hr />
@@ -139,7 +209,14 @@ function AdminDashboard() {
               <h3>₹{art.price}</h3>
 
               <button
+                onClick={() => editArtwork(art)}
+              >
+                Edit Artwork
+              </button>
+
+              <button
                 onClick={() => deleteArtwork(art.id)}
+                style={{ marginTop: "10px" }}
               >
                 Delete Artwork
               </button>

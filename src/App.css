@@ -1,3 +1,4 @@
+
 * {
   box-sizing: border-box;
   margin: 0;
@@ -10,7 +11,9 @@ body {
   color: #222;
 }
 
-/* NAVBAR */
+/* =========================
+   NAVBAR
+========================= */
 
 .navbar {
   display: flex;
@@ -69,7 +72,9 @@ body {
   border: none;
 }
 
-/* GALLERY */
+/* =========================
+   GALLERY PAGE
+========================= */
 
 .gallery-page {
   padding: 50px 7%;
@@ -95,7 +100,7 @@ body {
   margin: 20px 0 40px;
 }
 
-/* CSS GRID */
+/* ARTWORK GRID */
 
 .artwork-grid {
   display: grid;
@@ -124,6 +129,14 @@ body {
   font-size: 70px;
   border-radius: 10px;
   margin-bottom: 20px;
+  overflow: hidden;
+}
+
+.artwork-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 10px;
 }
 
 .artwork-card h2 {
@@ -154,6 +167,17 @@ body {
 
 .artwork-card button:hover {
   background: #843f21;
+}
+
+/* PLACEHOLDER IMAGE */
+
+.artwork-placeholder {
+  height: 240px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #eee;
+  font-size: 60px;
 }
 
 /* =========================
@@ -236,7 +260,6 @@ body {
   background: #f5ebe6;
 }
 
-
 /* HERO IMAGE */
 
 .hero-image {
@@ -252,7 +275,6 @@ body {
   height: 520px;
   object-fit: cover;
 }
-
 
 /* =========================
    GALLERY PREVIEW
@@ -289,7 +311,6 @@ body {
   color: #666;
   font-size: 16px;
 }
-
 
 /* HOME ARTWORK CARDS */
 
@@ -356,7 +377,9 @@ body {
   cursor: pointer;
 }
 
-/* AUTH PAGES */
+/* =========================
+   AUTH PAGES
+========================= */
 
 .auth-container {
   min-height: 80vh;
@@ -415,112 +438,6 @@ body {
   color: #a6532b;
 }
 
-/* =========================
-   RESPONSIVE
-========================= */
-
-@media (max-width: 900px) {
-
-  .navbar {
-    padding: 18px 30px;
-  }
-
-  .hero {
-    padding: 50px 30px;
-  }
-
-  .hero h1 {
-    font-size: 42px;
-  }
-
-  .gallery-section {
-    padding: 50px 30px;
-  }
-
-  .gallery-section .artwork-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
-
-  .artists-page {
-    padding: 50px 30px;
-  }
-
-  .artists-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
-
-}
-
-
-@media (max-width: 600px) {
-
-  .navbar {
-    flex-direction: column;
-    gap: 18px;
-    padding: 18px 20px;
-  }
-
-  .nav-links {
-    flex-wrap: wrap;
-    justify-content: center;
-  }
-
-  .nav-buttons {
-    flex-wrap: wrap;
-    justify-content: center;
-  }
-
-  .hero {
-    padding: 40px 20px;
-  }
-
-  .hero h1 {
-    font-size: 34px;
-  }
-
-  .hero-description {
-    font-size: 16px;
-  }
-
-  .hero-buttons {
-    flex-direction: column;
-  }
-
-  .explore-btn,
-  .auction-btn {
-    width: 100%;
-    max-width: 250px;
-  }
-
-  .hero-image {
-    margin-top: 35px;
-  }
-
-  .hero-image img {
-    height: 300px;
-  }
-
-  .gallery-section {
-    padding: 40px 20px;
-  }
-
-  .gallery-section .artwork-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .artists-page {
-  padding: 40px 20px;
-}
-
-.artists-header h1 {
-  font-size: 34px;
-}
-
-.artists-grid {
-  grid-template-columns: 1fr;
-}
-
-}
 /* =========================
    ARTISTS PAGE
 ========================= */
@@ -583,6 +500,15 @@ body {
   display: block;
 }
 
+.artist-placeholder {
+  height: 260px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #eee;
+  font-size: 60px;
+}
+
 .artist-info {
   padding: 22px;
 }
@@ -621,3 +547,133 @@ body {
 .artist-info button:hover {
   background: #843f21;
 }
+
+/* =========================
+   OUR CONTRIBUTION
+========================= */
+
+.our-contribution {
+  text-align: center;
+  padding: 60px 20px;
+  background: white;
+}
+
+.our-contribution h2 {
+  font-size: 32px;
+  margin-bottom: 25px;
+}
+
+.our-contribution p {
+  color: #666;
+  font-size: 16px;
+  margin: 12px 0;
+}
+
+/* =========================
+   RESPONSIVE DESIGN
+========================= */
+
+@media (max-width: 900px) {
+  .navbar {
+    padding: 18px 30px;
+  }
+
+  .hero {
+    padding: 50px 30px;
+  }
+
+  .hero h1 {
+    font-size: 42px;
+  }
+
+  .gallery-section {
+    padding: 50px 30px;
+  }
+
+  .gallery-section .artwork-grid,
+  .artwork-grid,
+  .artists-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .artists-page {
+    padding: 50px 30px;
+  }
+}
+
+@media (max-width: 600px) {
+  .navbar {
+    flex-direction: column;
+    gap: 18px;
+    padding: 18px 20px;
+  }
+
+  .nav-links {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .nav-buttons {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .hero {
+    padding: 40px 20px;
+  }
+
+  .hero h1 {
+    font-size: 34px;
+  }
+
+  .hero-description {
+    font-size: 16px;
+  }
+
+  .hero-buttons {
+    flex-direction: column;
+  }
+
+  .explore-btn,
+  .auction-btn {
+    width: 100%;
+    max-width: 250px;
+  }
+
+  .hero-image {
+    margin-top: 35px;
+  }
+
+  .hero-image img {
+    height: 300px;
+  }
+
+  .gallery-section {
+    padding: 40px 20px;
+  }
+
+  .gallery-section .artwork-grid,
+  .artwork-grid,
+  .artists-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .artists-page {
+    padding: 40px 20px;
+  }
+
+  .artists-header h1 {
+    font-size: 34px;
+  }
+
+  .auth-container {
+    padding: 20px;
+  }
+
+  .auth-card {
+    width: 100%;
+    max-width: 400px;
+  }
+}
+
+
